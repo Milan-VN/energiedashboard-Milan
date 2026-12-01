@@ -97,5 +97,38 @@ window.addEventListener('offline', toonStatus); // verbinding weg
   document.getElementById('tijd').textContent = new Date().toLocaleTimeString('nl-BE');
 }
 
+// ===== Installatieknop (Android / desktop) =====
+let installPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();          // standaard pop-up tegenhouden
+  installPrompt = e;           // event bijhouden voor later
+  installBtn.hidden = false;   // onze eigen knop tonen
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();                          // installatievenster tonen
+  const { outcome } = await installPrompt.userChoice;
+  console.log('Keuze gebruiker:', outcome);        // 'accepted' of 'dismissed'
+  installPrompt = null;                            // event kan maar 1 keer gebruikt worden
+  installBtn.hidden = true;
+});
+
+// Knop ook verbergen als de app via het browsermenu geïnstalleerd wordt
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+
+// ===== Uitleg voor iPhone =====
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = window.navigator.standalone === true;
+
+if (isIOS && !isStandalone) {
+  document.getElementById('iosTip').hidden = false;
+}
+
 // ===== Starten =====
 simuleerData(); // ← in les 2 vervangen door MQTT

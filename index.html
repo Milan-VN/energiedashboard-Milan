@@ -16,10 +16,14 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
+ <header class="topbar">
     <h1>⚡ Energiedashboard</h1>
+    <button id="installBtn" class="btn-klein" hidden>📲 Installeren</button>
     <span id="status" class="badge">offline</span>
   </header>
+
+  <!-- Uitleg voor iPhone (wordt getoond door app.js) -->
+  <p id="iosTip" class="tip" hidden>📲 Installeren op iPhone: tik op Deel → Zet op beginscherm</p>
 
   <main class="grid">
     <!-- Actueel verbruik van de woning -->

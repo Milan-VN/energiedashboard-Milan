@@ -1,5 +1,5 @@
 // 1. Naam van de cache, MET versienummer
-const CACHE_NAAM = 'energiedashboard-v1';
+const CACHE_NAAM = 'energiedashboard-v5';
 
 // 2. Lijst met alle bestanden van de app shell
 const BESTANDEN = [
