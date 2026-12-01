@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Zonder deze regel zoomt een telefoon de pagina uit -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energiedashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: script draait pas als de hele HTML geladen is -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚡ Energiedashboard</h1>
+    <span id="status" class="badge">offline</span>
+  </header>
+
+  <main class="grid">
+    <!-- Actueel verbruik van de woning -->
+    <section class="card">
+      <h2>Verbruik</h2>
+      <p class="value"><span id="verbruik">--</span> W</p>
+    </section>
+
+    <!-- Opbrengst van de zonnepanelen -->
+    <section class="card">
+      <h2>Zonnepanelen</h2>
+      <p class="value"><span id="opbrengst">--</span> W</p>
+    </section>
+
+    <!-- Totaal verbruik van vandaag -->
+    <section class="card">
+      <h2>Dagtotaal</h2>
+      <p class="value"><span id="dagtotaal">--</span> kWh</p>
+    </section>
+
+    <!-- Teruglevering of afname van het net -->
+    <section class="card" id="netKaart">
+      <h2>Stroomnet</h2>
+      <p class="value"><span id="netvermogen">--</span> W</p>
+      <p id="richting" class="richting">--</p>
+    </section>
+  </main>
+
+  <footer class="voet">
+    Laatste update: <span id="tijd">--</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* ===== Basis ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ===== Bovenbalk ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #0f766e;
+  color: #fff;
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #dc2626; /* rood = offline */
+}
+
+.badge.online {
+  background: #16a34a; /* groen = online */
+}
+
+/* ===== Raster: mobile first = één kolom ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Vanaf 700px: meerdere kolommen */
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Vanaf 1000px: alle kaarten naast elkaar */
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== Kaarten ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid #0f766e;
+}
+
+.card h2 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.richting {
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* Kleur van de netkaart: groen bij teruglevering, oranje bij afname */
+.card.terugleveren {
+  border-top-color: #16a34a;
+}
+.card.terugleveren .richting {
+  color: #16a34a;
+}
+
+.card.afnemen {
+  border-top-color: #ea580c;
+}
+.card.afnemen .richting {
+  color: #ea580c;
+}
+
+/* ===== Voettekst ===== */
+.voet {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+  padding: 1rem;
+}
