@@ -75,10 +75,23 @@ function toonData(data) {
     netKaart.classList.remove('terugleveren');
   }
 
-  // Status op "online" zetten zodra er data binnenkomt
-  const status = document.getElementById('status');
-  status.textContent = 'online';
-  status.classList.add('online');
+// ===== Online/offline-indicator =====
+const statusEl = document.getElementById('status');
+
+// Past de badge aan volgens de huidige verbinding
+function toonStatus() {
+  if (navigator.onLine) {
+    statusEl.textContent = 'online';
+    statusEl.classList.add('online');
+  } else {
+    statusEl.textContent = 'offline';
+    statusEl.classList.remove('online');
+  }
+}
+
+toonStatus();                                   // beginstatus bij het laden
+window.addEventListener('online', toonStatus);  // verbinding terug
+window.addEventListener('offline', toonStatus); // verbinding weg
 
   // Tijdstip van de laatste update
   document.getElementById('tijd').textContent = new Date().toLocaleTimeString('nl-BE');

@@ -1,5 +1,5 @@
 // 1. Naam van de cache, MET versienummer
-const CACHE_NAAM = 'energiedashboard-v2';
+const CACHE_NAAM = 'energiedashboard-v1';
 
 // 2. Lijst met alle bestanden van de app shell
 const BESTANDEN = [
@@ -9,7 +9,8 @@ const BESTANDEN = [
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './offline.html'
 ];
 
 // 3. INSTALL: bestanden in de cache zetten
@@ -37,15 +38,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 5. FETCH: eerst in de cache kijken, anders het netwerk
+
+// 5. FETCH: eerst cache, dan netwerk, anders offline-pagina
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
         if (response) {
-          return response;
+          return response;                       // gevonden in de cache
         }
-        return fetch(event.request);
+        return fetch(event.request)              // anders: van het netwerk
+          .catch(() => {
+            return caches.match('./offline.html'); // netwerk faalt: offline-pagina
+          });
       })
   );
 });
