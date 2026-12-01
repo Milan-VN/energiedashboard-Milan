@@ -2,6 +2,11 @@
 // De data wordt gesimuleerd (zoals een P1-meter) in simuleerData().
 // Enkel toonData() past de pagina aan.
 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log('Service Worker geregistreerd'))
+    .catch((err) => console.error('Fout bij registreren Service Worker:', err));
+}
 // Dagtotaal in kWh (we starten met een willekeurige beginwaarde)
 let dagtotaal = 3 + Math.random() * 2;
 
