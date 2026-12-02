@@ -1,5 +1,5 @@
 // 1. Naam van de cache, MET versienummer
-const CACHE_NAAM = 'energiedashboard-v5';
+const CACHE_NAAM = 'energiedashboard-v6';
 
 // 2. Lijst met alle bestanden van de app shell
 const BESTANDEN = [
@@ -13,26 +13,15 @@ const BESTANDEN = [
   './offline.html'
 ];
 
-// 3. FETCH: eerst cache, anders netwerk, anders offline-pagina
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-
-  // Enkel eigen bestanden (GET) behandelen.
-  // API-calls (Supabase, ...) laten we gewoon door naar het netwerk.
-  if (event.request.method !== 'GET' || url.origin !== location.origin) {
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request).catch(() => caches.match('./offline.html'))
-      );
-    })
+// 3. INSTALL: bestanden in de cache zetten
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAAM)
+      .then((cache) => {
+        return cache.addAll(BESTANDEN);
+      })
   );
 });
-
 
 // 4. ACTIVATE: oude caches verwijderen
 self.addEventListener('activate', (event) => {
@@ -49,19 +38,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-
-// 5. FETCH: eerst cache, dan netwerk, anders offline-pagina
+// 5. FETCH: eerst cache, anders netwerk, anders offline-pagina
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
+  // Enkel eigen bestanden (GET) behandelen.
+  // API-calls (Supabase, ...) laten we gewoon door naar het netwerk.
+  if (event.request.method !== 'GET' || url.origin !== location.origin) {
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request)
-      .then((response) => {
-        if (response) {
-          return response;                       // gevonden in de cache
-        }
-        return fetch(event.request)              // anders: van het netwerk
-          .catch(() => {
-            return caches.match('./offline.html'); // netwerk faalt: offline-pagina
-          });
-      })
+    caches.match(event.request).then((cached) => {
+      return (
+        cached ||
+        fetch(event.request).catch(() => caches.match('./offline.html'))
+      );
+    })
   );
 });
