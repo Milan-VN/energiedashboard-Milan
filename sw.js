@@ -13,15 +13,26 @@ const BESTANDEN = [
   './offline.html'
 ];
 
-// 3. INSTALL: bestanden in de cache zetten
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAAM)
-      .then((cache) => {
-        return cache.addAll(BESTANDEN);
-      })
+// 3. FETCH: eerst cache, anders netwerk, anders offline-pagina
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
+  // Enkel eigen bestanden (GET) behandelen.
+  // API-calls (Supabase, ...) laten we gewoon door naar het netwerk.
+  if (event.request.method !== 'GET' || url.origin !== location.origin) {
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return (
+        cached ||
+        fetch(event.request).catch(() => caches.match('./offline.html'))
+      );
+    })
   );
 });
+
 
 // 4. ACTIVATE: oude caches verwijderen
 self.addEventListener('activate', (event) => {
